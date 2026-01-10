@@ -1,0 +1,8 @@
+.gitignore
+README
+LICENSE
+sqlc.yaml
+query.sql
+*.db*
+data-processing/target/
+data-processing/Cargo.lock

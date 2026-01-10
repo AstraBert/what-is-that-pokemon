@@ -1,0 +1,9 @@
+version: "2"
+sql:
+  - engine: "sqlite"
+    queries: "query.sql"
+    schema: "migrations/2026_10_1_pokemon.sql"
+    gen:
+      go:
+        package: "main"
+        out: "."

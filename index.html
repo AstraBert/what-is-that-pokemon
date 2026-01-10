@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokémon Guessing Game</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.4.19/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-base-200">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-5xl font-bold text-primary mb-2">Who's That Pokémon?</h1>
+            <p class="text-lg text-base-content/70">Guess the Pokémon based on the hints!</p>
+        </div>
+
+        <!-- Game Container -->
+        <div class="max-w-2xl mx-auto">
+            <!-- Loading State -->
+            <div id="loading" class="flex justify-center items-center py-20 hidden">
+                <span class="loading loading-spinner loading-lg text-primary">Loading a new challenge for you...</span>
+            </div>
+
+            <div id="error-message" class="hidden">
+                <div class="alert alert-error mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <div>
+                        <span class="font-bold">Ooops!</span>
+                        <span>An error occurred: <strong id="error-content"></strong></span>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Game Content -->
+            <div id="game-content" class="hidden">
+                <!-- Hints Card -->
+                <div class="card bg-base-100 shadow-xl mb-6">
+                    <div class="card-body">
+                        <h2 class="card-title text-2xl mb-4">Hints</h2>
+                        <div id="hints-container" class="space-y-3">
+                            <!-- Hints will be inserted here -->
+                        </div>
+                        <input type="text" hidden id="pokemon-id" name="pokemon-id" value="" readonly>
+                    </div>
+                </div>
+
+                <!-- Input Form -->
+                <div class="card bg-base-100 shadow-xl mb-6">
+                    <div class="card-body">
+                        <h2 class="card-title mb-4">Your Guess</h2>
+                        <form id="guess-form" class="space-y-4">
+                            <div class="form-control">
+                                <input 
+                                    type="text" 
+                                    id="pokemon-name-input" 
+                                    placeholder="Enter Pokémon name..." 
+                                    class="input input-bordered input-primary w-full" 
+                                    autocomplete="off"
+                                    required
+                                />
+                            </div>
+                            <button type="submit" class="btn btn-primary w-full" id="guess-btn" name="guess-btn">
+                                Take the Guess!
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Result Card (Initially Hidden) -->
+                <div id="result-card" class="card bg-base-100 shadow-xl hidden">
+                    <div class="card-body text-center">
+                        <!-- Success Message -->
+                        <div id="success-message" class="hidden">
+                            <div class="alert alert-success mb-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                <span class="font-bold">Correct! You got it!</span>
+                            </div>
+                        </div>
+
+                        <!-- Failure Message -->
+                        <div id="failure-message" class="hidden">
+                            <div class="alert alert-error mb-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                <div>
+                                    <span class="font-bold">Wrong!</span>
+                                    <span>The correct answer was: <strong id="correct-name"></strong></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pokémon Image -->
+                        <div class="mb-6">
+                            <img id="pokemon-image" src="" alt="Pokémon" class="max-w-md mx-auto rounded-lg shadow-lg" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-col items-center justify-center">
+            <button id="new-game-btn" class="btn btn-primary btn-lg">
+                Play
+            </button>
+        </div>
+
+        <!-- Score Display (Optional) -->
+        <div class="text-center mt-8">
+            <div class="stats shadow">
+                <div class="stat">
+                    <div class="stat-title">Correct</div>
+                    <div class="stat-value text-success" id="correct-count">0</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-title">Wrong</div>
+                    <div class="stat-value text-error" id="wrong-count">0</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

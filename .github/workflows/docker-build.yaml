@@ -1,0 +1,23 @@
+name: Docker Image CI
+
+on:
+  pull_request:
+    paths:
+        - "*go*"
+        - "data-processing/src/"
+        - "data"
+        - "migrations/"
+        - "index.html"
+        - "static/"
+        - "Dockerfile"
+
+jobs:
+
+  build-docker-image:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Build the Docker image
+      run: docker build .
