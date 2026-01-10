@@ -5,7 +5,12 @@ on:
     tags: [ 'v*.*.*' ]
     branches: [ main ]
     paths:
-        - "src/**"
+        - "*go*"
+        - "data-processing/src/"
+        - "data"
+        - "migrations/"
+        - "index.html"
+        - "static/"
         - "Dockerfile"
 
 
