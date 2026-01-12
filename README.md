@@ -37,18 +37,7 @@ go run .
 
 The web application follows this sequence:
 
-```mermaid
-    Frontend->>+Backend: Game starts, GET /hints
-    Backend-->>+DB: Retrieve random Pokemon
-    DB-->-Backend: Pokemon details
-    Backend-->>+OpenAI: Generate Hints from Pokemon description
-    OpenAI-->>-Backend: Hints generated
-    Backend-->>-Frontend: Hints Generated
-    Frontend->>+Backend: User guessed, POST /checks
-    Backend-->>+DB: Retrieve Pokemon by ID to check details
-    DB-->-Backend: Pokemon details
-    Backend-->>-Frontend: Checked user's guees, return results
-```
+![flowchart](./flowchart.png)
 
 ## Run with Docker
 
